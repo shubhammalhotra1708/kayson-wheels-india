@@ -1,0 +1,38 @@
+# Before public launch
+
+The implementation preserves the first approved proposal, its Factory film composition and the B2B audience. The full handoff is in `design-handoff/`.
+
+## Assets
+
+- Approved transparent/vector K-TECH master logo and exact master red. Current logo is the supplied JPEG crop on black.
+- Real factory footage: a muted 12–16 second loop, wide desktop framing with left text space, a mobile crop and poster fallback.
+- Real plant, production, inspection, people and dispatch photographs. Current hero and manufacturing images are visibly product imagery, not factory photographs.
+- High-resolution product and packaging photographs. Supplied box artwork contains “OEM quality” as artwork; it has not been used as certification evidence.
+
+## Facts and commercial content
+
+- Confirm packaging contacts: **+91 97792 67764**, **kaysonwheels@gmail.com**, **B-35A, Phase V, Focal Point, Ludhiana 141010**. Alternate details in the old website/client draft are recorded in the handoff and have not been mixed into this draft.
+- Confirm final domain and legal business details. No remote repository or deployment has been created.
+- Confirm company history; dates and experience counters are omitted because source dates conflict.
+- Complete catalogue, actual fitments, product-specific specifications and support for packaging benefits. Current data has only the three supported families and listed 428 / 428H chains.
+- Confirm pricing discussions, territory policy and supply arrangements. No consumer prices, guaranteed margins/availability or retail checkout appear.
+- Confirm scope of prospective OEM work. No existing OEM customers, production capacities or technical capabilities are promised.
+- Provide evidence before adding certificates, client logos, testimonials or quantified claims.
+
+## Enquiry delivery
+
+- Confirm recipient, delivery service, sender setup and the final privacy notice before connecting form delivery. No EmailJS credentials/configuration were inherited.
+- Current interaction validates, reviews and downloads a local enquiry draft. It does not transmit requests, store personal details persistently or claim successful delivery.
+
+## Exhibition
+
+- Confirm event name, February year, venue, dates, hall and stand.
+- Current invitation only says “Let’s meet in February” and can be dismissed or disabled in `src/data.ts`.
+- Confirm final domain and exhibition landing destination before generating a QR code. None has been generated.
+
+## Release
+
+- Confirm company/contact/product copy and media rights.
+- Connect approved delivery, test received enquiries and add the approved privacy notice.
+- Add final canonical/social URLs and sitemap. Remove draft `noindex,nofollow` only when public launch is approved.
+- Configure SPA route fallback on the eventual host, and verify direct product/enquiry links.
