@@ -35,4 +35,4 @@ The implementation preserves the first approved proposal, its Factory film compo
 - Confirm company/contact/product copy and media rights.
 - Connect approved delivery, test received enquiries and add the approved privacy notice.
 - Add final canonical/social URLs and sitemap. Remove draft `noindex,nofollow` from page metadata and the Vercel `X-Robots-Tag` header only when public launch is approved.
-- Vercel SPA route fallback is configured; verify direct product/enquiry links after deployment.
+- Vercel SPA route fallback is configured and direct product/enquiry links are verified on the live draft. Connect the Vercel GitHub app to enable automatic deployments from `main` (see README).

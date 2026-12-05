@@ -21,3 +21,14 @@ Verified locally on 5 December 2026.
 - No broken loaded images or application console errors observed.
 
 Screenshots from the browser are in local `artifacts/` (ignored by Git). The app is a draft with `noindex,nofollow`; delivery integration, factory media and client facts remain pending as recorded in `CLIENT-PENDING.md`.
+
+## Deployment
+
+Published on 5 December 2026 to https://kayson-wheels-india.vercel.app from public repository https://github.com/shubhammalhotra1708/kayson-wheels-india.
+
+- Vercel production build completed successfully with the committed Vite configuration.
+- Unauthenticated HTTPS checks return 200 for the homepage, direct product routes and the catalogue enquiry URL with product/exhibition query parameters.
+- Deployed JavaScript, CSS and product imagery return 200 with the expected content types.
+- The homepage response includes `X-Robots-Tag: noindex, nofollow`.
+- Browser inspection confirms the approved homepage renders, the direct motorcycle chains page loads, and the catalogue enquiry selects Motorcycle chains and preserves the exhibition context.
+- GitHub repository visibility is public and `main` is the default branch. The deployment was made with the CLI; automatic Git deployment remains pending Vercel GitHub app access, as described in the README.

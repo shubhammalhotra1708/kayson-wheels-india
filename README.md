@@ -34,11 +34,15 @@ The previous repository was not used or modified.
 
 Public repository: https://github.com/shubhammalhotra1708/kayson-wheels-india
 
+Live review draft: https://kayson-wheels-india.vercel.app
+
 Deploy to Vercel using the Vite preset and Node.js 22. The checked-in `vercel.json` builds `dist/` and rewrites application routes to `index.html`, so direct product and enquiry links work. Vercel serves existing static files before the route fallback.
 
 The deployment remains a review draft: search indexing is disabled in both page metadata and the `X-Robots-Tag` response header. Remove both restrictions when the final public launch is approved. Enquiry delivery remains pending.
 
-Import the GitHub repository into Vercel to enable automatic deployments from `main`. No environment variables are required for the current draft. `.vercel/` is local project linkage and is excluded from Git; `docs/` is excluded from CLI deployment uploads.
+The first production deployment was published with the Vercel CLI. Automatic GitHub deployments are not connected yet: Vercel could not access the repository through its Git integration. Open [project Git settings](https://vercel.com/shubhammalhotra1708s-projects/kayson-wheels-india/settings/git), authorize the Vercel GitHub app for this repository, and connect `shubhammalhotra1708/kayson-wheels-india` with production branch `main`.
+
+Until that connection is enabled, publish updates from this linked workspace with `vercel deploy --prod`. No environment variables are required for the current draft. `.vercel/` is local project linkage and is excluded from Git; `docs/` is excluded from CLI deployment uploads.
 
 ## Enquiry behaviour
 
