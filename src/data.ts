@@ -1,5 +1,6 @@
 export const company = {
   name: "Kayson Wheels India",
+  brandLine: "Powered by Kayson Wheels India",
   phone: "+91 97792 67764",
   telephone: "+919779267764",
   email: "kaysonwheels@gmail.com",
@@ -18,6 +19,7 @@ export const media: {
     isFactory: boolean;
   };
   manufacturing: { image: string; isFactory: boolean };
+  team?: { image: string; alt: string };
 } = {
   logo: "/images/kayson/ktech-logo.jpg",
   hero: { poster: "/images/kayson/chain-kit.jpg", isFactory: false },
@@ -29,20 +31,64 @@ export const media: {
 
 export const exhibition = { enabled: true, label: "Let’s meet in February." };
 
+export const navigation = [
+  ["/range", "Our products"],
+  ["/manufacturing", "Quality & testing"],
+  ["/why-ktech", "Why K-TECH"],
+  ["/company", "About us"],
+] as const;
+
+// Interim client copy approved for this review draft; see docs/CONTENT-SOURCES.md.
+export const trustFigures = [
+  ["50 lakh+", "Chains sold"],
+  ["40+", "Years of trust"],
+] as const;
+
+export const qualityChecks = [
+  [
+    "Breaking-load testing",
+    "Checking chain strength under controlled loads to assess its performance and consistency.",
+  ],
+  [
+    "Chain-length measurement",
+    "Measuring chain length to check dimensional consistency and support the right fit for the application.",
+  ],
+  [
+    "Case-depth analysis",
+    "Examining the depth of the hardened layer as part of our heat-treatment quality checks.",
+  ],
+  [
+    "Final inspection",
+    "Reviewing the finished chain for assembly, finish and overall product quality before packing.",
+  ],
+  [
+    "Pre-dispatch verification",
+    "A final check of the product and packing before the order leaves our floor.",
+  ],
+] as const;
+
+export const founderMessage = {
+  paragraphs: [
+    "We believe lasting partnerships begin with a product you can trust. Our journey in chain and component manufacturing has always been guided by attention to quality, practical engineering and the needs of the businesses we serve.",
+    "With K-TECH, we carry that commitment forward: dependable products, competitive pricing and a long-term approach to working with our distributors and manufacturing partners.",
+  ],
+};
+
 export const products = [
   {
     id: "chain-sprocket-kits",
     number: "01",
     name: "Chain & sprocket kits",
-    label: "THE COMPLETE KIT",
+    label: "420 / 428 / 428H",
     tagline: "Dependable performance, together.",
     image: "/images/kayson/packaging-crop.jpg",
     alt: "Original black, red and silver K-TECH chain and sprocket kit packaging",
     dark: true,
     description:
-      "Chain and sprockets, brought together under the K-TECH name. A considered addition to your motorcycle parts range, backed by Kayson Wheels India.",
+      "Chain and sprockets, brought together under the K-TECH name. Explore our 420, 428 and 428H chain-kit range for the motorcycle aftermarket, powered by Kayson Wheels India.",
     details: [
       ["Product family", "Motorcycle chain & sprocket kits"],
+      ["Kit series", "420 / 428 / 428H"],
       ["Brand", "K-TECH"],
       ["Enquire about", "Applications, fitments and supply requirements"],
     ],
@@ -50,17 +96,17 @@ export const products = [
   {
     id: "motorcycle-chains",
     number: "02",
-    name: "Motorcycle chains",
-    label: "428 & 428H",
+    name: "Chains",
+    label: "420 / 428 / 428H / 10B / 8B",
     tagline: "Strength in every link.",
     image: "/images/kayson/chain-detail.jpg",
     alt: "Close view of a K-TECH motorcycle chain and front sprocket",
     dark: false,
     description:
-      "Explore the K-TECH motorcycle chain range, including 428 and 428H. Talk to our team about the applications and specifications your business needs.",
+      "Explore K-TECH chains in 420, 428, 428H, 10B and 8B series. From motorcycle aftermarket requirements to other drive-chain applications, talk to our team about the right series and specifications for your business.",
     details: [
-      ["Product family", "Motorcycle drive chains"],
-      ["Range listed", "428 / 428H"],
+      ["Product family", "K-TECH drive chains"],
+      ["Chain series", "420 / 428 / 428H / 10B / 8B"],
       ["Enquire about", "Applications, specifications and supply"],
     ],
   },
@@ -85,27 +131,27 @@ export const products = [
 
 export const benefits = [
   [
-    "Precision manufacturing",
-    "Manufactured with a focus on fit and consistent quality. The detail in each component is central to the K-TECH promise.",
+    "Premium, fully automatic manufacturing",
+    "Precision-led manufacturing and fully automatic assembly bring consistency to every stage of the K-TECH chain-making process.",
+  ],
+  [
+    "Pre-tensioned chains",
+    "Pre-tensioning helps settle the chain assembly before it reaches your application, supporting consistent performance from the start.",
   ],
   [
     "High tensile strength",
-    "Durable materials are part of the K-TECH product approach. Discuss the strength requirements and specifications for your application with our team.",
-  ],
-  [
-    "Factory grease lubrication",
-    "Factory-applied lubrication supports smooth operation and helps reduce wear. Ask about the lubrication details for your selected chain.",
-  ],
-  [
-    "Corrosion resistance",
-    "Protection against corrosion is a consideration throughout the range. Talk to us about the finish and operating conditions your application requires.",
-  ],
-  [
-    "Pre-tensioned chain",
-    "Pre-tensioning is part of the chain preparation process, helping establish the chain before use. Product-specific details are available for discussion.",
+    "Built for strength and dependable power transmission. Materials, manufacturing and testing work together to support the demands of everyday use.",
   ],
   [
     "Four-side riveting",
-    "Attention to riveting supports the integrity of the chain assembly. Share your product requirements to discuss the construction in detail.",
+    "Four-side riveting secures the chain assembly with attention to joint integrity and consistent construction.",
+  ],
+  [
+    "Grease-lubricated chains",
+    "Factory-applied grease supports smooth movement between chain components and helps reduce friction and wear.",
+  ],
+  [
+    "Corrosion resistance",
+    "A considered finish helps protect chain components against corrosion. Discuss the finish and operating conditions for your selected product with our team.",
   ],
 ] as const;

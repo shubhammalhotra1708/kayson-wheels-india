@@ -23,10 +23,12 @@ React + TypeScript + Vite keeps the draft small and maintainable. React Router p
 ## Content and assets
 
 - `src/data.ts`: product families, product details, benefit copy, provisional contacts, media and exhibition toggle.
+- `src/components/CompanyContent.tsx`: testing, certifications/documentation, founder and team sections. `/why-ktech` presents the product strengths.
 - `src/enquiry.ts`: typed enquiry routes, query selection, validation and local export.
 - `public/images/kayson/`: copied handoff assets used by the application.
 - `docs/design-handoff/`: the full, preserved reference package. Its HTML is reference material, excluded from the application bundle.
 - `docs/CLIENT-PENDING.md`: facts and assets needed before launch.
+- `docs/CONTENT-SOURCES.md`: the latest client pointers and interim copy sources, including the 420 / 428 / 428H / 10B / 8B chain range and client-supplied trust figures.
 
 The previous repository was not used or modified.
 

@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { benefits, exhibition, media, products } from "../data";
+import { benefits, exhibition, media, products, trustFigures } from "../data";
 
 export function Eyebrow({
   children,
@@ -98,6 +98,11 @@ export function Quality({ detailed = false }: { detailed?: boolean }) {
           Purposeful details. A considered product range. Quality that gives
           your business confidence.
         </p>
+        {!detailed && (
+          <Link to="/why-ktech" className="text-link">
+            Our strengths <ArrowUpRight size={16} />
+          </Link>
+        )}
       </div>
       <div className="benefits">
         {benefits.map(([title, copy], index) => (
@@ -116,8 +121,8 @@ export function Quality({ detailed = false }: { detailed?: boolean }) {
         ))}
         {detailed && (
           <p className="fine-print">
-            These features reflect the supplied K-TECH packaging. Confirm the
-            specifications for your selected product with our team.
+            Talk to our team about the construction, finish and specifications
+            of the chain series that suits your application.
           </p>
         )}
       </div>
@@ -175,15 +180,30 @@ export function ManufacturingStory() {
           OF <em>DEPENDABLE.</em>
         </h2>
         <p>
-          From our manufacturing base in Ludhiana, we bring together production
-          expertise and in-house testing to make motorcycle chains and sprockets
-          with a focus on consistent quality.
+          From our manufacturing base in Ludhiana, we combine fully automatic
+          assembly with in-house testing and inspection. Powered by decades of
+          experience, K-TECH serves the aftermarket in India and across the
+          globe.
         </p>
+        <TrustFigures />
         <Action to="/manufacturing" variant="outline">
           Inside Kayson
         </Action>
       </div>
     </section>
+  );
+}
+
+export function TrustFigures() {
+  return (
+    <dl className="trust-figures">
+      {trustFigures.map(([value, label]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -199,19 +219,22 @@ export function Partnership() {
             <br />
             STRONGER PARTNERSHIPS.
           </h2>
-          <p>A conversation about your business is where it starts.</p>
+          <p>
+            Serving the aftermarket globally. Building lasting relationships
+            with distributors and manufacturing partners.
+          </p>
         </div>
         <div className="partnership-routes">
           <Link to="/enquire?route=dealer">
             <span>
-              <b>Dealers & distributors</b>
+              <b>Become a distributor</b>
               <small>Range, pricing, territory & supply</small>
             </span>
             <ArrowUpRight />
           </Link>
           <Link to="/enquire?route=oem">
             <span>
-              <b>OEM enquiries</b>
+              <b>Your manufacturing partner</b>
               <small>Applications, specifications & volumes</small>
             </span>
             <ArrowUpRight />

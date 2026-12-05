@@ -32,3 +32,13 @@ Published on 5 December 2026 to https://kayson-wheels-india.vercel.app from publ
 - The homepage response includes `X-Robots-Tag: noindex, nofollow`.
 - Browser inspection confirms the approved homepage renders, the direct motorcycle chains page loads, and the catalogue enquiry selects Motorcycle chains and preserves the exhibition context.
 - GitHub repository visibility is public and `main` is the default branch. The deployment was made with the CLI; automatic Git deployment remains pending Vercel GitHub app access, as described in the README.
+
+## Client content update — 5 December 2026
+
+- Added the confirmed 420 / 428 / 428H kit range and 420 / 428 / 428H / 10B / 8B chain range. Existing product URLs continue to work.
+- Included the client's interim trust figures, Powered by brand wording, testing sequence, product strengths, founder/team copy and global aftermarket positioning. Sources and editable copy are recorded in `CONTENT-SOURCES.md`.
+- Production build, TypeScript, ESLint, Prettier and all five enquiry tests pass. The export assertion now checks the expanded chain family's visible name.
+- Inspected the homepage, About Us and Why K-TECH compositions at desktop size. Checked the mobile header and the new Certifications section at 390px.
+- Checked the homepage, manufacturing, company, Why K-TECH, chains and kits pages at 320px: no document, heading, product-label or trust-figure overflow.
+- The mobile Certifications link closes navigation, opens the manufacturing page and scrolls to the correct section. The catalogue link from Chains retains both the catalogue route and Chains selection in the enquiry form.
+- Real factory footage, the team group photo and certificate files remain pending; no substitute factory/staff images or certificate badges were added. The February invitation and B2B enquiry behaviour are preserved.

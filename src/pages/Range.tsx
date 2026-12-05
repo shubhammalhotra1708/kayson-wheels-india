@@ -17,7 +17,7 @@ export function Range() {
         <Breadcrumb current="Our range" />
         <PageIntro
           eyebrow="The K-TECH range"
-          description="Motorcycle chains, sprockets and complete kits. Explore the range and tell us what your market needs."
+          description="K-TECH chains in 420, 428, 428H, 10B and 8B series, motorcycle sprockets and complete kits. Explore the range and tell us what your market needs."
         >
           BUILT TO KEEP
           <br />

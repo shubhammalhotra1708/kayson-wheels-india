@@ -7,17 +7,19 @@ The implementation preserves the first approved proposal, its Factory film compo
 - Approved transparent/vector K-TECH master logo and exact master red. Current logo is the supplied JPEG crop on black.
 - Real factory footage: a muted 12–16 second loop, wide desktop framing with left text space, a mobile crop and poster fallback.
 - Real plant, production, inspection, people and dispatch photographs. Current hero and manufacturing images are visibly product imagery, not factory photographs.
+- Employee group photograph for the Our Team section. Add it through `media.team` in `src/data.ts`; the team copy already appears without a placeholder image.
+- Certificate files and their names/details. The Certifications section currently invites requests for relevant quality documentation; no named certificates or accreditation badges have been invented.
 - High-resolution product and packaging photographs. Supplied box artwork contains “OEM quality” as artwork; it has not been used as certification evidence.
 
 ## Facts and commercial content
 
 - Confirm packaging contacts: **+91 97792 67764**, **kaysonwheels@gmail.com**, **B-35A, Phase V, Focal Point, Ludhiana 141010**. Alternate details in the old website/client draft are recorded in the handoff and have not been mixed into this draft.
 - Confirm final domain and legal business details. A temporary deployment can be used for draft review.
-- Confirm company history; dates and experience counters are omitted because source dates conflict.
-- Complete catalogue, actual fitments, product-specific specifications and support for packaging benefits. Current data has only the three supported families and listed 428 / 428H chains.
+- Review interim company/founder copy, **50 lakh+ chains sold**, **40+ years of trust** and fully automatic manufacturing wording. These client pointers are included at the user's request for the review draft; source dates still conflict, so no exact founding year is used. See `CONTENT-SOURCES.md`.
+- Complete catalogue, actual fitments and product-specific specifications. The client-confirmed range now includes **420 / 428 / 428H** kits and **420 / 428 / 428H / 10B / 8B** chains. The existing chain URL is retained and its display name is now Chains, covering the additional series without assigning motorcycle fitments.
 - Confirm pricing discussions, territory policy and supply arrangements. No consumer prices, guaranteed margins/availability or retail checkout appear.
 - Confirm scope of prospective OEM work. No existing OEM customers, production capacities or technical capabilities are promised.
-- Provide evidence before adding certificates, client logos, testimonials or quantified claims.
+- Provide certificate documents, client logos and testimonials before adding those materials. Review all interim marketing claims before final launch.
 
 ## Enquiry delivery
 

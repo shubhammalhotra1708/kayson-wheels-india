@@ -74,7 +74,7 @@ describe("business enquiry", () => {
     };
     const exported = draftText(draft);
     expect(exported).toContain("LOCAL ENQUIRY DRAFT — NOT SENT");
-    expect(exported).toContain("Motorcycle chains");
+    expect(exported).toContain("Product interest: Chains");
     expect(exported).not.toContain("Old OEM application");
     expect(exported).not.toContain("Old territory");
     expect(enquiryRows(draft)).toContainEqual([

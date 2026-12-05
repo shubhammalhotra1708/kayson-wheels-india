@@ -1,20 +1,21 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { company, media } from "./data";
+import { company, media, navigation } from "./data";
 import { emptyDraft, selectionFromSearch } from "./enquiry";
 import { Action } from "./components/Shared";
 import Home from "./pages/Home";
 import { Product, Range, NotFound } from "./pages/Range";
-import { Company, Manufacturing } from "./pages/Company";
+import { Company, Manufacturing, WhyKtech } from "./pages/Company";
 
 const Enquire = lazy(() => import("./pages/Enquire"));
 
 const titles: Record<string, string> = {
   "/": "From our floor. To the road. | K-TECH",
-  "/range": "Motorcycle chains & sprockets | K-TECH",
-  "/manufacturing": "Manufacturing & quality | Kayson Wheels India",
-  "/company": "Our company | Kayson Wheels India",
+  "/range": "Chains & sprocket kits | K-TECH",
+  "/manufacturing": "Quality, testing & certifications | Kayson Wheels India",
+  "/why-ktech": "Our strengths / Why K-TECH | Kayson Wheels India",
+  "/company": "About us & our team | Kayson Wheels India",
   "/enquire": "Business enquiry | Kayson Wheels India",
 };
 
@@ -41,6 +42,12 @@ export default function App() {
     }
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (!location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    target?.scrollIntoView();
+  }, [location.pathname, location.hash]);
+
   // URL selections override only the route/product context; business details survive navigation.
   // The form tracks its review against the current navigation context.
   const selectedDraft =
@@ -66,16 +73,18 @@ export default function App() {
           <Link
             to="/"
             className="brand"
-            aria-label="K-TECH by Kayson Wheels India — home"
+            aria-label="K-TECH — powered by Kayson Wheels India — home"
             onClick={() => setMenuOpen(false)}
           >
             <img src={media.logo} alt="K-TECH" width="160" height="40" />
-            <span>BY KAYSON WHEELS INDIA</span>
+            <span>{company.brandLine}</span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
-            <NavLink to="/range">Our range</NavLink>
-            <NavLink to="/manufacturing">Manufacturing & quality</NavLink>
-            <NavLink to="/company">Our company</NavLink>
+            {navigation.map(([to, label]) => (
+              <NavLink key={to} to={to}>
+                {label}
+              </NavLink>
+            ))}
           </nav>
           <div className="header-actions">
             <Action
@@ -108,18 +117,19 @@ export default function App() {
               }
             }}
           >
-            <NavLink to="/range" onClick={() => setMenuOpen(false)}>
-              Our range
+            {navigation.map(([to, label]) => (
+              <NavLink key={to} to={to} onClick={() => setMenuOpen(false)}>
+                {label}
+                <ArrowUpRight />
+              </NavLink>
+            ))}
+            <Link
+              to="/manufacturing#certifications"
+              onClick={() => setMenuOpen(false)}
+            >
+              Certifications
               <ArrowUpRight />
-            </NavLink>
-            <NavLink to="/manufacturing" onClick={() => setMenuOpen(false)}>
-              Manufacturing & quality
-              <ArrowUpRight />
-            </NavLink>
-            <NavLink to="/company" onClick={() => setMenuOpen(false)}>
-              Our company
-              <ArrowUpRight />
-            </NavLink>
+            </Link>
             <NavLink to="/enquire?route=oem" onClick={() => setMenuOpen(false)}>
               OEM enquiries
               <ArrowUpRight />
@@ -140,6 +150,7 @@ export default function App() {
             <Route path="/range" element={<Range />} />
             <Route path="/range/:productId" element={<Product />} />
             <Route path="/manufacturing" element={<Manufacturing />} />
+            <Route path="/why-ktech" element={<WhyKtech />} />
             <Route path="/company" element={<Company />} />
             <Route
               path="/enquire"
@@ -169,12 +180,12 @@ export default function App() {
           <div className="footer-brand">
             <Link to="/" className="brand">
               <img src={media.logo} alt="K-TECH" width="160" height="40" />
-              <span>BY KAYSON WHEELS INDIA</span>
+              <span>{company.brandLine}</span>
             </Link>
             <p>
               The manufacturer behind the drive.
               <br />
-              Motorcycle chains & sprocket kits.
+              Chains & sprocket kits. Serving the aftermarket globally.
             </p>
           </div>
           <div>
@@ -194,6 +205,9 @@ export default function App() {
             </address>
             <Link to="/company">
               Meet Kayson Wheels India <ArrowUpRight size={14} />
+            </Link>
+            <Link to="/manufacturing#certifications">
+              Certifications <ArrowUpRight size={14} />
             </Link>
           </div>
         </div>

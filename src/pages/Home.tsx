@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { media } from "../data";
 import HeroMedia from "../components/HeroMedia";
+import { QualityTesting } from "../components/CompanyContent";
 import {
   Action,
   Eyebrow,
@@ -69,6 +70,7 @@ export default function Home() {
       </section>
       <ManufacturingStory />
       <Quality />
+      <QualityTesting />
       <Partnership />
     </>
   );
