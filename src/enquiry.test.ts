@@ -28,20 +28,13 @@ describe("business enquiry", () => {
     expect(errors.phone).toBeTruthy();
     expect(errors.message).toBeTruthy();
   });
-  it("requires OEM application and volume details without requiring dealer fields", () => {
-    expect(validateEnquiry(valid)).toEqual({});
-    expect(validateEnquiry({ ...valid, route: "oem" })).toMatchObject({
-      application: expect.any(String),
-      volumes: expect.any(String),
-    });
+  it("uses one requirements field for OEM enquiries and leaves phone and location optional", () => {
     expect(
-      validateEnquiry({
-        ...valid,
-        route: "oem",
-        application: "Motorcycle drive chain application.",
-        volumes: "To be discussed",
-      }),
+      validateEnquiry({ ...valid, route: "oem", phone: "", city: "" }),
     ).toEqual({});
+    expect(
+      validateEnquiry({ ...valid, route: "oem", message: "" }),
+    ).toMatchObject({ message: expect.any(String) });
   });
   it("allows catalogue requests without an extra message or phone", () => {
     expect(
@@ -63,20 +56,18 @@ describe("business enquiry", () => {
       selectionFromSearch("?route=invalid&product=unknown", selection),
     ).toEqual(selection);
   });
-  it("exports only fields relevant to the selected route and clearly marks drafts as unsent", () => {
+  it("exports the selected context and requirement and clearly marks drafts as unsent", () => {
     const draft = {
       ...valid,
       route: "catalogue" as const,
       product: "motorcycle-chains",
-      application: "Old OEM application",
-      volumes: "1000",
-      territory: "Old territory",
+      source: "exhibition",
     };
     const exported = draftText(draft);
     expect(exported).toContain("LOCAL ENQUIRY DRAFT — NOT SENT");
     expect(exported).toContain("Product interest: Chains");
-    expect(exported).not.toContain("Old OEM application");
-    expect(exported).not.toContain("Old territory");
+    expect(exported).toContain("Context: February exhibition conversation");
+    expect(exported).toContain(valid.message);
     expect(enquiryRows(draft)).toContainEqual([
       "Enquiry type",
       "Catalogue request",

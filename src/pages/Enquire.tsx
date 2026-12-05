@@ -1,16 +1,9 @@
 import { useRef, useState } from "react";
 import type { Dispatch, FormEvent, SetStateAction } from "react";
-import { ArrowDownToLine, ArrowRight, Check, ChevronLeft } from "lucide-react";
-import { useLocation, useSearchParams } from "react-router-dom";
+import { ArrowDownToLine } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import { products } from "../data";
-import {
-  draftText,
-  emptyDraft,
-  enquiryRows,
-  routeLabels,
-  routes,
-  validateEnquiry,
-} from "../enquiry";
+import { draftText, routeLabels, routes, validateEnquiry } from "../enquiry";
 import type { EnquiryDraft, EnquiryErrors } from "../enquiry";
 import { Breadcrumb, Eyebrow } from "../components/Shared";
 
@@ -21,13 +14,9 @@ type Props = {
 
 export default function Enquire({ draft, setDraft }: Props) {
   const [params, setParams] = useSearchParams();
-  const location = useLocation();
   const [errors, setErrors] = useState<EnquiryErrors>({});
-  const [reviewKey, setReviewKey] = useState<string | null>(null);
-  const reviewing = reviewKey === location.key;
   const [downloaded, setDownloaded] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
-  const reviewRef = useRef<HTMLDivElement>(null);
   const title =
     draft.route === "oem" ? (
       <>
@@ -75,11 +64,6 @@ export default function Enquire({ draft, setDraft }: Props) {
         ?.focus();
       return;
     }
-    setReviewKey(location.key);
-    requestAnimationFrame(() => reviewRef.current?.focus());
-  }
-
-  function download() {
     const blob = new Blob([draftText(draft)], {
       type: "text/plain;charset=utf-8",
     });
@@ -100,6 +84,7 @@ export default function Enquire({ draft, setDraft }: Props) {
       placeholder?: string;
       optional?: boolean;
       multiline?: boolean;
+      wide?: boolean;
       autoComplete?: string;
     } = {},
   ) {
@@ -117,7 +102,9 @@ export default function Enquire({ draft, setDraft }: Props) {
       maxLength: options.multiline ? 4000 : 200,
     };
     return (
-      <div className={`field ${options.multiline ? "field-wide" : ""}`}>
+      <div
+        className={`field ${options.multiline || options.wide ? "field-wide" : ""}`}
+      >
         <label htmlFor={key}>
           {label}
           {options.optional ? (
@@ -152,58 +139,33 @@ export default function Enquire({ draft, setDraft }: Props) {
           <Eyebrow>A business conversation</Eyebrow>
           <h1>{title}</h1>
           <p>{description}</p>
-          <div className="enquiry-note">
-            <span className="status-dot" />
-            <div>
-              <b>First working draft</b>
-              <p>
-                Prepare and download your enquiry locally. Delivery integration
-                is pending confirmation of Kayson’s contact destination. Nothing
-                is sent from this form.
-              </p>
-            </div>
-          </div>
-          <p className="draft-note">
-            Your details stay in memory while this page is open. Refreshing
-            clears the draft.
-          </p>
         </aside>
         <div className="enquiry-panel">
-          {!reviewing ? (
-            <form ref={formRef} onSubmit={submit} noValidate>
-              <fieldset className="route-fieldset">
-                <legend>I’m interested in</legend>
-                <div className="route-options">
+          <form ref={formRef} onSubmit={submit} noValidate>
+            <div className="fields-grid enquiry-context">
+              <div className="field">
+                <label htmlFor="route">I’m interested in</label>
+                <select
+                  id="route"
+                  name="route"
+                  value={draft.route}
+                  onChange={(event) => {
+                    const next = new URLSearchParams(params);
+                    next.set("route", event.target.value);
+                    next.set("product", draft.product);
+                    setParams(next, { replace: true });
+                    setErrors({});
+                    setDownloaded(false);
+                  }}
+                >
                   {routes.map((route) => (
-                    <label
-                      key={route}
-                      className={draft.route === route ? "selected" : ""}
-                    >
-                      <input
-                        type="radio"
-                        name="route"
-                        value={route}
-                        checked={draft.route === route}
-                        onChange={() => {
-                          const next = new URLSearchParams(params);
-                          next.set("route", route);
-                          next.set("product", draft.product);
-                          setParams(next, { replace: true });
-                          setErrors({});
-                        }}
-                      />
-                      <span>{routeLabels[route]}</span>
-                      {draft.route === route && <Check size={15} />}
-                    </label>
+                    <option key={route} value={route}>
+                      {routeLabels[route]}
+                    </option>
                   ))}
-                </div>
-              </fieldset>
-              {draft.source === "exhibition" && (
-                <div className="source-note">
-                  Regarding a conversation at the February exhibition.
-                </div>
-              )}
-              <div className="field product-select">
+                </select>
+              </div>
+              <div className="field">
                 <label htmlFor="product">Product interest</label>
                 <select
                   id="product"
@@ -224,134 +186,74 @@ export default function Enquire({ draft, setDraft }: Props) {
                   ))}
                 </select>
               </div>
-              <div className="form-divider">
-                <span>YOUR BUSINESS</span>
-                <span>* Required fields</span>
+            </div>
+            {draft.source === "exhibition" && (
+              <div className="source-note">
+                Regarding a conversation at the February exhibition.
               </div>
-              <div className="fields-grid">
-                {field("name", "Full name", { autoComplete: "name" })}
-                {field("business", "Business name", {
-                  autoComplete: "organization",
-                })}
-                {field("email", "Business email", {
-                  type: "email",
-                  autoComplete: "email",
-                })}
-                {field("phone", "Phone / WhatsApp", {
-                  type: "tel",
-                  optional: true,
-                  autoComplete: "tel",
-                  placeholder: "+91",
-                })}
-                {field("city", "City & country", {
-                  autoComplete: "address-level2",
-                  placeholder: "e.g. Ludhiana, India",
-                })}
-                {draft.route === "dealer" &&
-                  field("territory", "Territory / supply needs", {
-                    optional: true,
-                    placeholder: "Market served, products, quantities",
-                  })}
-                {draft.route === "oem" && (
-                  <>
-                    {field("volumes", "Expected volumes", {
-                      placeholder: "e.g. estimated units / month",
-                    })}
-                    {field("application", "Application & specifications", {
-                      multiline: true,
-                      placeholder:
-                        "Application, dimensions, drawings available, or other key requirements…",
-                    })}
-                  </>
-                )}
-                {field(
-                  "message",
-                  draft.route === "catalogue"
-                    ? "Anything else we should know?"
-                    : "Tell us about your requirement",
-                  {
-                    multiline: true,
-                    optional: draft.route === "catalogue",
-                    placeholder:
-                      draft.route === "dealer"
-                        ? "Product range, pricing discussions, territory or supply requirements…"
-                        : "Share the details that will help us understand your business needs…",
-                  },
-                )}
-              </div>
-              {Object.values(errors).some(Boolean) && (
-                <p role="alert" className="form-error">
-                  Please check the highlighted fields before reviewing your
-                  enquiry.
-                </p>
+            )}
+            <div className="form-divider">
+              <span>YOUR BUSINESS</span>
+              <span>* Required fields</span>
+            </div>
+            <div className="fields-grid">
+              {field("name", "Full name", { autoComplete: "name" })}
+              {field("business", "Business name", {
+                autoComplete: "organization",
+              })}
+              {field("email", "Business email", {
+                type: "email",
+                autoComplete: "email",
+                wide: true,
+              })}
+              {field("phone", "Phone / WhatsApp", {
+                type: "tel",
+                optional: true,
+                autoComplete: "tel",
+                placeholder: "+91",
+              })}
+              {field("city", "City & country", {
+                autoComplete: "address-level2",
+                optional: true,
+                placeholder: "e.g. Ludhiana, India",
+              })}
+              {field(
+                "message",
+                draft.route === "catalogue"
+                  ? "Anything else we should know?"
+                  : "Tell us about your requirement",
+                {
+                  multiline: true,
+                  optional: draft.route === "catalogue",
+                  placeholder:
+                    draft.route === "dealer"
+                      ? "Product range, pricing discussions, territory or supply requirements…"
+                      : draft.route === "oem"
+                        ? "Application, key specifications and estimated quantities, if known…"
+                        : "Products, series and estimated quantities, if known…",
+                },
               )}
-              <div className="form-actions">
-                <button type="submit" className="button dark">
-                  Review enquiry <ArrowRight size={17} />
-                </button>
-                <span>Local draft · nothing is sent</span>
-              </div>
-            </form>
-          ) : (
-            <div className="enquiry-review" ref={reviewRef} tabIndex={-1}>
-              <Eyebrow>Your enquiry draft</Eyebrow>
-              <h2>
-                READY FOR
-                <br />
-                <em>YOUR REVIEW.</em>
-              </h2>
-              <p className="review-notice" role="status">
-                Nothing has been sent. Download a copy of your enquiry while
-                delivery integration is pending.
+            </div>
+            {Object.values(errors).some(Boolean) && (
+              <p role="alert" className="form-error">
+                Please check the highlighted fields.
               </p>
-              <dl className="review-list">
-                {enquiryRows(draft).map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="actions">
-                <button className="button dark" onClick={download}>
-                  Download draft <ArrowDownToLine size={16} />
-                </button>
-                <button
-                  className="text-link"
-                  onClick={() => {
-                    setReviewKey(null);
-                    requestAnimationFrame(() =>
-                      formRef.current
-                        ?.querySelector<HTMLInputElement>('[name="name"]')
-                        ?.focus(),
-                    );
-                  }}
-                >
-                  <ChevronLeft size={15} />
-                  Edit enquiry
-                </button>
-              </div>
-              {downloaded && (
-                <p className="download-status" role="status">
-                  Your draft download is ready. This enquiry has not been sent.
-                </p>
-              )}
-              <button
-                className="clear-draft"
-                onClick={() => {
-                  setDraft({
-                    ...emptyDraft,
-                    route: draft.route,
-                    product: draft.product,
-                  });
-                  setReviewKey(null);
-                  setDownloaded(false);
-                }}
-              >
-                Clear personal details and start again
+            )}
+            <div className="form-actions">
+              <button type="submit" className="button dark">
+                Download enquiry draft <ArrowDownToLine size={17} />
               </button>
             </div>
-          )}
+            <p className="form-note">
+              Preview only: downloads a copy; nothing is sent. Email delivery
+              will be connected before launch. Refreshing clears your details.
+            </p>
+            {downloaded && (
+              <p className="download-status" role="status">
+                Your draft download is ready. This enquiry has not been sent.
+              </p>
+            )}
+          </form>
         </div>
       </div>
     </div>

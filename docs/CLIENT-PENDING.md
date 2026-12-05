@@ -23,8 +23,8 @@ The implementation preserves the first approved proposal, its Factory film compo
 
 ## Enquiry delivery
 
-- Confirm recipient, delivery service, sender setup and the final privacy notice before connecting form delivery. No EmailJS credentials/configuration were inherited.
-- Current interaction validates, reviews and downloads a local enquiry draft. It does not transmit requests, store personal details persistently or claim successful delivery.
+- Confirm recipient, delivery service, sender setup and the final privacy notice before connecting form delivery. No EmailJS credentials/configuration were inherited. Recommended setup and SMTP alternative are in `ENQUIRY-DELIVERY.md`.
+- Current interaction validates and downloads a local enquiry draft in one step. It does not transmit requests, store personal details persistently or claim successful delivery.
 
 ## Exhibition
 

@@ -51,7 +51,9 @@ Until that connection is enabled, publish updates from this linked workspace wit
 
 Dealer/distributor, OEM, product and catalogue routes have distinct context. Product and catalogue links pass the selected product through URL query parameters. Business details survive internal navigation in React memory; refreshing clears them. No personal details are written to browser storage or sent over the network.
 
-The form validates and shows a review, then downloads a plain-text local draft. It deliberately has no send action until the destination and delivery service are approved. The review and download explicitly say the enquiry has not been sent. OEM exports include application/specifications and expected volumes; exports omit fields that belong to other enquiry routes.
+The form uses compact enquiry/product dropdowns and one requirements field across all routes. Name, business and email are required; phone and location are optional. A requirements message is required except for catalogue requests. OEM application/specification/volume details can be included in that single message.
+
+Validation leads directly to a plain-text local download, with no separate review step. The form explicitly says nothing is sent. Email delivery is not configured. See `docs/ENQUIRY-DELIVERY.md` for the recommended Vercel/email setup and SMTP alternative.
 
 ## Future factory media
 

@@ -73,13 +73,12 @@ export function ProductCards() {
             {product.name}
             <ArrowUpRight size={21} />
           </h3>
-          <p>{product.tagline}</p>
-          <p className="product-series-label">{product.seriesLabel}</p>
           <ul className="product-series" aria-label={product.seriesLabel}>
             {product.series.map((series) => (
               <li key={series}>{series}</li>
             ))}
           </ul>
+          <p>{product.tagline}</p>
         </Link>
       ))}
     </div>

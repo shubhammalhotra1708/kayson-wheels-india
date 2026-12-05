@@ -50,3 +50,11 @@ Published on 5 December 2026 to https://kayson-wheels-india.vercel.app from publ
 - Inspected the product cards at desktop and 390px mobile widths. Checked homepage, range, manufacturing and company at 320px: no horizontal overflow or series labels outside the viewport.
 - Confirmed all five chain codes are rendered as individual visible labels; manufacturing/company subsection menus are absent and computed page scroll behaviour is `auto`.
 - Added `MEDIA-PLAN.md` to distinguish configured media slots from proposed additions and record the remaining launch priorities.
+
+## Unboxed product series and shorter enquiry form
+
+- Replaced the series badges with bold type and red slash separators directly below each product heading, without borders or backgrounds. Removed the redundant visible series caption. At 320px, all five chain codes fit on the same line.
+- Replaced four enquiry-type radio cards with a native select. Removed the extra OEM/dealer fields and the separate review screen. The single requirements field keeps route-specific prompts, and phone/location are optional.
+- Checked validation and first-invalid-field focus, a valid OEM draft with phone/location blank, and catalogue switching with retained name/product/exhibition context and an optional message. Both valid paths reach the explicit unsent-download status. Email delivery remains unconfigured; setup options are documented in `ENQUIRY-DELIVERY.md`.
+- Inspected desktop and narrow mobile layouts. Verified the form and product range have no horizontal overflow at 320px; each series has zero border and a transparent background.
+- TypeScript/production build, ESLint, Prettier and all five updated enquiry tests pass. Existing draft indexing restrictions and immediate section scrolling are preserved. No pages were removed.
