@@ -29,6 +29,7 @@ React + TypeScript + Vite keeps the draft small and maintainable. React Router p
 - `docs/design-handoff/`: the full, preserved reference package. Its HTML is reference material, excluded from the application bundle.
 - `docs/CLIENT-PENDING.md`: facts and assets needed before launch.
 - `docs/CONTENT-SOURCES.md`: the latest client pointers and interim copy sources, including the 420 / 428 / 428H / 10B / 8B chain range and client-supplied trust figures.
+- `docs/MEDIA-PLAN.md`: media placements, factory shoot guidance, existing image/video configuration and remaining launch priorities.
 
 The previous repository was not used or modified.
 

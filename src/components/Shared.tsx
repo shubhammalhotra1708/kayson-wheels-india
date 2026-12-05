@@ -60,9 +60,7 @@ export function ProductCards() {
           <div
             className={`product-image ${product.dark ? "product-image-dark" : ""}`}
           >
-            <span className="product-number">
-              {product.number} / {product.label}
-            </span>
+            <span className="product-number">{product.number} / K-TECH</span>
             <img
               src={product.image}
               alt={product.alt}
@@ -76,6 +74,12 @@ export function ProductCards() {
             <ArrowUpRight size={21} />
           </h3>
           <p>{product.tagline}</p>
+          <p className="product-series-label">{product.seriesLabel}</p>
+          <ul className="product-series" aria-label={product.seriesLabel}>
+            {product.series.map((series) => (
+              <li key={series}>{series}</li>
+            ))}
+          </ul>
         </Link>
       ))}
     </div>

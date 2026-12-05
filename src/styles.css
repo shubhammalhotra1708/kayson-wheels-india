@@ -18,7 +18,7 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 24px;
 }
 body {
@@ -1286,28 +1286,6 @@ em {
   font-weight: 600;
   line-height: 1;
 }
-.section-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 30px;
-  border-top: 1px solid #ffffff30;
-  border-bottom: 1px solid #ffffff30;
-  padding: 18px 0;
-  margin-bottom: 45px;
-}
-.section-nav a {
-  color: #c7c9cc;
-  font-size: 12px;
-}
-.section-nav a:hover {
-  color: var(--red);
-}
-.light .section-nav {
-  border-color: #cdcece;
-}
-.light .section-nav a {
-  color: #474a50;
-}
 .section-description {
   max-width: 415px;
   font-size: 14px;
@@ -1414,6 +1392,33 @@ em {
 }
 .why-intro .trust-figures {
   max-width: 530px;
+}
+.product-card .product-series-label {
+  margin-top: 22px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #55585d;
+}
+.product-series {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 10px 0 0;
+  list-style: none;
+}
+.product-series li {
+  min-width: 42px;
+  padding: 6px 10px;
+  border: 1px solid #b9bcbf;
+  background: #fff;
+  color: #202226;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
 }
 @media (min-width: 1600px) {
   .hero {
@@ -2172,14 +2177,6 @@ em {
   }
   .trust-figures dt {
     font-size: 9px;
-  }
-  .section-nav {
-    gap: 14px 24px;
-    padding: 18px 0;
-    margin-bottom: 32px;
-  }
-  .section-nav a {
-    font-size: 11px;
   }
   .section-description {
     font-size: 13px;

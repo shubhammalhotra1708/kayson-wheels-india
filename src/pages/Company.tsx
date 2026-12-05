@@ -30,11 +30,6 @@ export function Manufacturing() {
           <br />
           OF <em>DEPENDABLE.</em>
         </PageIntro>
-        <nav className="section-nav" aria-label="Manufacturing sections">
-          <a href="#manufacturing-process">Manufacturing</a>
-          <a href="#testing">Quality & testing</a>
-          <a href="#certifications">Certifications</a>
-        </nav>
         <div className="process-grid" id="manufacturing-process">
           <article>
             <Factory />
@@ -104,11 +99,6 @@ export function Company() {
           ONE MANUFACTURER.
           <br />A SHARED <em>DRIVE.</em>
         </PageIntro>
-        <nav className="section-nav" aria-label="Company sections">
-          <a href="#our-story">Our story</a>
-          <a href="#founders">From the founders</a>
-          <a href="#team">Our team</a>
-        </nav>
         <div className="company-intro" id="our-story">
           <div>
             <Eyebrow>The brand. The business.</Eyebrow>

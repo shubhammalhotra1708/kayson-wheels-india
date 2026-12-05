@@ -42,3 +42,11 @@ Published on 5 December 2026 to https://kayson-wheels-india.vercel.app from publ
 - Checked the homepage, manufacturing, company, Why K-TECH, chains and kits pages at 320px: no document, heading, product-label or trust-figure overflow.
 - The mobile Certifications link closes navigation, opens the manufacturing page and scrolls to the correct section. The catalogue link from Chains retains both the catalogue route and Chains selection in the enquiry form.
 - Real factory footage, the team group photo and certificate files remain pending; no substitute factory/staff images or certificate badges were added. The February invitation and B2B enquiry behaviour are preserved.
+
+## Product readability and navigation refinement
+
+- Moved kit/chain series and front/rear sprocket labels below the product descriptions on homepage and range cards. Series now use 14px text on contrasting labels, with normal wrapping.
+- Removed the manufacturing and company subsection jump menus. Disabled animated page scrolling while preserving direct section URLs with immediate positioning.
+- Inspected the product cards at desktop and 390px mobile widths. Checked homepage, range, manufacturing and company at 320px: no horizontal overflow or series labels outside the viewport.
+- Confirmed all five chain codes are rendered as individual visible labels; manufacturing/company subsection menus are absent and computed page scroll behaviour is `auto`.
+- Added `MEDIA-PLAN.md` to distinguish configured media slots from proposed additions and record the remaining launch priorities.

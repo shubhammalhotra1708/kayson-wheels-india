@@ -45,7 +45,7 @@ export default function App() {
   useEffect(() => {
     if (!location.hash) return;
     const target = document.getElementById(location.hash.slice(1));
-    target?.scrollIntoView();
+    target?.scrollIntoView({ behavior: "instant" });
   }, [location.pathname, location.hash]);
 
   // URL selections override only the route/product context; business details survive navigation.
