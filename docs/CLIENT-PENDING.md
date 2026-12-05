@@ -12,7 +12,7 @@ The implementation preserves the first approved proposal, its Factory film compo
 ## Facts and commercial content
 
 - Confirm packaging contacts: **+91 97792 67764**, **kaysonwheels@gmail.com**, **B-35A, Phase V, Focal Point, Ludhiana 141010**. Alternate details in the old website/client draft are recorded in the handoff and have not been mixed into this draft.
-- Confirm final domain and legal business details. No remote repository or deployment has been created.
+- Confirm final domain and legal business details. A temporary deployment can be used for draft review.
 - Confirm company history; dates and experience counters are omitted because source dates conflict.
 - Complete catalogue, actual fitments, product-specific specifications and support for packaging benefits. Current data has only the three supported families and listed 428 / 428H chains.
 - Confirm pricing discussions, territory policy and supply arrangements. No consumer prices, guaranteed margins/availability or retail checkout appear.
@@ -34,5 +34,5 @@ The implementation preserves the first approved proposal, its Factory film compo
 
 - Confirm company/contact/product copy and media rights.
 - Connect approved delivery, test received enquiries and add the approved privacy notice.
-- Add final canonical/social URLs and sitemap. Remove draft `noindex,nofollow` only when public launch is approved.
-- Configure SPA route fallback on the eventual host, and verify direct product/enquiry links.
+- Add final canonical/social URLs and sitemap. Remove draft `noindex,nofollow` from page metadata and the Vercel `X-Robots-Tag` header only when public launch is approved.
+- Vercel SPA route fallback is configured; verify direct product/enquiry links after deployment.

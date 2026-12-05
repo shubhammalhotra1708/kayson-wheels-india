@@ -28,7 +28,17 @@ React + TypeScript + Vite keeps the draft small and maintainable. React Router p
 - `docs/design-handoff/`: the full, preserved reference package. Its HTML is reference material, excluded from the application bundle.
 - `docs/CLIENT-PENDING.md`: facts and assets needed before launch.
 
-The previous repository was not used or modified. No deployment or remote repository has been created.
+The previous repository was not used or modified.
+
+## Deployment
+
+Public repository: https://github.com/shubhammalhotra1708/kayson-wheels-india
+
+Deploy to Vercel using the Vite preset and Node.js 22. The checked-in `vercel.json` builds `dist/` and rewrites application routes to `index.html`, so direct product and enquiry links work. Vercel serves existing static files before the route fallback.
+
+The deployment remains a review draft: search indexing is disabled in both page metadata and the `X-Robots-Tag` response header. Remove both restrictions when the final public launch is approved. Enquiry delivery remains pending.
+
+Import the GitHub repository into Vercel to enable automatic deployments from `main`. No environment variables are required for the current draft. `.vercel/` is local project linkage and is excluded from Git; `docs/` is excluded from CLI deployment uploads.
 
 ## Enquiry behaviour
 
