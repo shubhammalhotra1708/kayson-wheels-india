@@ -73,3 +73,5 @@ Published on 5 December 2026 to https://kayson-wheels-india.vercel.app from publ
 ### Production routing/runtime correction
 
 The first live probe caught Vercel normalizing `.html` before custom redirects and Node ESM rejecting an extensionless shared data import. Redirect sources now match the normalized paths, the shared import uses its emitted `.js` extension, and the build compiles/runs a separate Node ESM API smoke check. This check only submits invalid data and cannot send an email. Public route HTML, contacts, sitemap/robots and the real 404 were already verified over HTTPS; API and legacy routes are rechecked after the correction.
+
+The corrected production deployment passed HTTPS checks: legacy auto-chains/contact-us HTML URLs resolve to the appropriate product/company section, the homepage contains the corrected contacts and permits indexing, robots/sitemap return 200, and an unknown URL returns 404. The live enquiry API returns JSON 400 for an invalid email and 405 for GET, confirming the function starts correctly without sending test mail. Gmail credentials and actual inbox/reply verification remain pending.
