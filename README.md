@@ -65,7 +65,7 @@ Disable the removable February invitation with `exhibition.enabled = false`. No 
 
 ## Search and location
 
-`src/seo.ts` supplies per-page titles, descriptions, canonical/social URLs and structured data. `scripts/prerender.mjs` renders static HTML and generates sitemap/robots files. `scripts/verify-build.mjs` checks the initial HTML, contacts, metadata, sitemap and that SMTP configuration stays out of client assets. See `docs/SEO-AEO.md` for query targets, applied article advice and the owner’s Search Console/Business Profile tasks.
+`src/seo.ts` supplies per-page titles, descriptions, canonical/social URLs and structured data. `scripts/prerender.mjs` renders static HTML and generates sitemap/robots files. `scripts/verify-build.mjs` checks the initial HTML, contacts, metadata, sitemap and that SMTP configuration stays out of client assets. The build also compiles the API as Node ESM and runs `scripts/verify-api.mjs` to catch production import-resolution failures outside the frontend toolchain. See `docs/SEO-AEO.md` for query targets, applied article advice and the owner’s Search Console/Business Profile tasks.
 
 `SITE_URL` defaults to `https://kayson-wheels-india.vercel.app`. Set it to the final origin only when that domain serves this application, then redeploy. `SITE_INDEXABLE=false` can temporarily disable indexing; Vercel previews do so automatically.
 

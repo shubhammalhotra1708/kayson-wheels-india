@@ -69,3 +69,7 @@ Published on 5 December 2026 to https://kayson-wheels-india.vercel.app from publ
 - The earlier global draft noindex is removed for production content pages in response to the user’s search request. Preview/dev builds and enquiry/404 indexing exclusions remain. Generated business/product/breadcrumb/FAQ data matches the visible content; no reviews, ratings or offers were invented.
 - Inspected the hero at desktop width and the form, office/directions section and product FAQ at 320px. No horizontal overflow observed. Opened a buyer FAQ and tested product context; checked the prerendered production product page, its metadata and hydrated mobile menu.
 - Added permanent mappings from the original website’s named HTML pages to their relevant new routes. No original website, DNS, Google Business Profile, Search Console account or previous repository was modified. Gmail app password setup and real receipt/reply checks remain with the owner, as detailed in ENQUIRY-DELIVERY.md.
+
+### Production routing/runtime correction
+
+The first live probe caught Vercel normalizing `.html` before custom redirects and Node ESM rejecting an extensionless shared data import. Redirect sources now match the normalized paths, the shared import uses its emitted `.js` extension, and the build compiles/runs a separate Node ESM API smoke check. This check only submits invalid data and cannot send an email. Public route HTML, contacts, sitemap/robots and the real 404 were already verified over HTTPS; API and legacy routes are rechecked after the correction.

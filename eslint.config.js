@@ -5,7 +5,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 
 export default tseslint.config(
-  { ignores: ["dist", "docs", "artifacts", ".prerender"] },
+  { ignores: ["dist", "docs", "artifacts", ".prerender", ".server-check"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

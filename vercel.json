@@ -17,32 +17,32 @@
   ],
   "redirects": [
     {
-      "source": "/about-kayson-wheels.html",
+      "source": "/about-kayson-wheels",
       "destination": "/company",
       "permanent": true
     },
     {
-      "source": "/auto-chains.html",
+      "source": "/auto-chains",
       "destination": "/range/motorcycle-chains",
       "permanent": true
     },
     {
-      "source": "/motorcycle-sprockets.html",
+      "source": "/motorcycle-sprockets",
       "destination": "/range/motorcycle-sprockets",
       "permanent": true
     },
     {
-      "source": "/quality-policy.html",
+      "source": "/quality-policy",
       "destination": "/manufacturing",
       "permanent": true
     },
     {
-      "source": "/contact-us.html",
+      "source": "/contact-us",
       "destination": "/company#visit-kayson",
       "permanent": true
     },
     {
-      "source": "/enquiry.html",
+      "source": "/enquiry",
       "destination": "/enquire",
       "permanent": true
     }

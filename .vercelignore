@@ -2,4 +2,5 @@ docs/
 artifacts/
 .git/
 .prerender/
+.server-check/
 tests/

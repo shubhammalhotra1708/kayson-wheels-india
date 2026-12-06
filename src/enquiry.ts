@@ -1,4 +1,4 @@
-import { company, products } from "./data";
+import { company, products } from "./data.js";
 
 export const routes = ["dealer", "oem", "product", "catalogue"] as const;
 export type EnquiryRoute = (typeof routes)[number];
