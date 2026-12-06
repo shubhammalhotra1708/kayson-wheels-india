@@ -1,4 +1,4 @@
-import { products } from "./data";
+import { company, products } from "./data";
 
 export const routes = ["dealer", "oem", "product", "catalogue"] as const;
 export type EnquiryRoute = (typeof routes)[number];
@@ -97,11 +97,15 @@ export function enquiryRows(draft: EnquiryDraft): [string, string][] {
   return rows.filter(([, value]) => Boolean(value));
 }
 
-export function draftText(draft: EnquiryDraft) {
+export function enquiryText(draft: EnquiryDraft) {
   return (
-    "KAYSON WHEELS INDIA / K-TECH\nLOCAL ENQUIRY DRAFT — NOT SENT\n\n" +
+    "KAYSON WHEELS INDIA / K-TECH\nWEBSITE ENQUIRY\n\n" +
     enquiryRows(draft)
       .map(([label, value]) => `${label}: ${value}`)
       .join("\n\n")
   );
+}
+
+export function enquiryMailto(draft: EnquiryDraft) {
+  return `mailto:${company.email}?subject=${encodeURIComponent(`K-TECH ${routeLabels[draft.route]} enquiry`)}&body=${encodeURIComponent(enquiryText(draft))}`;
 }

@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { products } from "../data";
+import { products, productQuestions } from "../data";
+import BuyerQuestions from "../components/BuyerQuestions";
 import {
   Action,
   Breadcrumb,
@@ -31,6 +32,7 @@ export function Range() {
           </Action>
         </div>
       </div>
+      <BuyerQuestions />
       <Partnership />
     </>
   );
@@ -86,6 +88,10 @@ export function Product() {
           </Link>
         </div>
       </div>
+      <BuyerQuestions
+        questions={productQuestions[product.id]}
+        productId={product.id}
+      />
       <Partnership />
     </>
   );

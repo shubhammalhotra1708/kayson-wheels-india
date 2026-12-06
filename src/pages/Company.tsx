@@ -1,5 +1,6 @@
 import { Factory, ScanLine, Settings2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { company } from "../data";
 import {
   Certifications,
   Founders,
@@ -110,10 +111,15 @@ export function Company() {
           </div>
           <div>
             <p>
-              Our journey began with bicycle components and grew through
-              freewheels and chains. Today, Kayson Wheels India powers K-TECH,
-              bringing that manufacturing experience to chain and sprocket
-              products for business buyers.
+              Our journey began with bicycle freewheels, expanded into
+              multi-speed freewheels and then bicycle chains. Today, Kayson
+              Wheels India powers K-TECH, bringing that manufacturing experience
+              to chain and sprocket products for business buyers.
+            </p>
+            <p>
+              Our bicycle-component heritage also includes the KAYCEE and
+              DOLPHIN brands. K-TECH brings that manufacturing experience to
+              motorcycle chains and sprocket kits.
             </p>
             <p>
               From our base in Ludhiana, we serve the aftermarket in India and
@@ -130,6 +136,45 @@ export function Company() {
       <ManufacturingStory />
       <Founders />
       <Team />
+      <section
+        className="section light documentation-section"
+        id="visit-kayson"
+      >
+        <div>
+          <Eyebrow>Visit Kayson / Ludhiana</Eyebrow>
+          <h2>
+            FIND US IN
+            <br />
+            <em>FOCAL POINT.</em>
+          </h2>
+        </div>
+        <div className="location-copy">
+          <h3>Kayson Wheels India</h3>
+          <address>
+            {company.address.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </address>
+          <p>
+            Planning a visit? Call our team for directions and to coordinate
+            your visit.
+          </p>
+          {company.phones.map((phone) => (
+            <a key={phone.telephone} href={`tel:${phone.telephone}`}>
+              {phone.label}
+            </a>
+          ))}
+          <a href={`mailto:${company.email}`}>{company.email}</a>
+          <a
+            className="button dark"
+            href={company.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get directions on Google Maps
+          </a>
+        </div>
+      </section>
       <Partnership />
     </>
   );

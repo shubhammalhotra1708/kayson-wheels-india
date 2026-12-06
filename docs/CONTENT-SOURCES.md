@@ -27,3 +27,13 @@ Actual factory footage remains absent; the existing player is ready for it and c
 The old live pages did not provide named certificates or downloadable certificate files. The Certifications section offers a quality-documentation enquiry without asserting ISO, IS, ZED or Lean accreditation from the exploratory reference. Add the actual certificate names and files when supplied.
 
 The product-family URL `/range/motorcycle-chains` remains stable for existing links, while its visible label is now **Chains**. No motorcycle fitment is assigned to 10B or 8B. Enquiries still carry the chain-family selection into the local draft form; delivery remains pending.
+
+## Contact and search update — 6 December 2026
+
+The user replaced the earlier packaging contacts with the original website contacts and authorized original-site company/reach-out copy. The original homepage, About Us, Contact Us and Quality Policy were read again on 6 December. They consistently list +91 99150 00549, +91 89680 95777, kaysoncycles@gmail.com and E-310, Phase IV-A, Focal Point, Ludhiana 141010. The contact page labels it “Office Address”; Maps directions use the address rather than an invented plant coordinate. This instruction supersedes the provisional packaging contacts in the preserved handoff.
+
+Company copy now includes the bicycle freewheel → multi-speed freewheel → bicycle chain history and KAYCEE/DOLPHIN heritage. The original About page still conflicts between 1988 and 1980, so an exact founding year and named founder remain absent. K-TECH remains the product brand and Kayson Wheels India the manufacturer.
+
+The enquiry endpoint now uses Gmail SMTP with the user-confirmed receiving inbox. Actual delivery still needs the owner’s server-side app password and an inbox test. The local download-only form has been replaced.
+
+The requested [Edward Sturm SEO/AEO article](https://edwardsturm.com/articles/ai-seo-geo-aeo-get-shown-llms-2026/) was read. Its relevant ideas inform buyer-focused page metadata/copy, clear questions/answers and internal links. No bought press releases, fabricated reviews/awards, automated promotion or unsupported “best manufacturer” claims were added. See `SEO-AEO.md`.

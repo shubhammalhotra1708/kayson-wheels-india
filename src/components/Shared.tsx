@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Factory,
@@ -303,13 +302,5 @@ export function PageIntro({
       <h1>{children}</h1>
       <p>{description}</p>
     </div>
-  );
-}
-
-export function ScrollLink() {
-  return (
-    <a href="#range" className="scroll-link">
-      Scroll to explore <ArrowDown size={13} />
-    </a>
   );
 }

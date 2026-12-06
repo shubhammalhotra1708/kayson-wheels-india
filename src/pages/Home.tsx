@@ -11,7 +11,6 @@ import {
   ProductCards,
   ProofStrip,
   Quality,
-  ScrollLink,
 } from "../components/Shared";
 
 export default function Home() {
@@ -27,8 +26,9 @@ export default function Home() {
             <em>TO THE ROAD.</em>
           </h1>
           <p>
-            Behind every K-TECH chain is a commitment to consistent quality.
-            Discover the manufacturing behind dependable performance.
+            Motorcycle chains and sprocket kits, manufactured by Kayson Wheels
+            India in Ludhiana, Punjab. Built for dealers, distributors and the
+            aftermarket in India and around the world.
           </p>
           <div className="actions">
             <Action to="/manufacturing">Inside Kayson</Action>
@@ -49,7 +49,6 @@ export default function Home() {
       <div className="hero-foot">
         <span>MADE WITH PURPOSE.</span>
         <span className="hero-foot-center">LUDHIANA, INDIA</span>
-        <ScrollLink />
       </div>
       <ProofStrip />
       <section className="section light range-section" id="range">

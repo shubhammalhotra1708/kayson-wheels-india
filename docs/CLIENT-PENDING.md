@@ -13,7 +13,7 @@ The implementation preserves the first approved proposal, its Factory film compo
 
 ## Facts and commercial content
 
-- Confirm packaging contacts: **+91 97792 67764**, **kaysonwheels@gmail.com**, **B-35A, Phase V, Focal Point, Ludhiana 141010**. Alternate details in the old website/client draft are recorded in the handoff and have not been mixed into this draft.
+- Contacts are now confirmed from the original website and the user’s 6 December instruction: **+91 99150 00549**, **+91 89680 95777**, **kaysoncycles@gmail.com**, **E-310, Phase IV-A, Focal Point, Ludhiana 141010**. Directions use that published office address. Confirm if visitors need a different plant gate or an exact verified Maps place pin.
 - Confirm final domain and legal business details. A temporary deployment can be used for draft review.
 - Review interim company/founder copy, **50 lakh+ chains sold**, **40+ years of trust** and fully automatic manufacturing wording. These client pointers are included at the user's request for the review draft; source dates still conflict, so no exact founding year is used. See `CONTENT-SOURCES.md`.
 - Complete catalogue, actual fitments and product-specific specifications. The client-confirmed range now includes **420 / 428 / 428H** kits and **420 / 428 / 428H / 10B / 8B** chains. The existing chain URL is retained and its display name is now Chains, covering the additional series without assigning motorcycle fitments.
@@ -23,8 +23,8 @@ The implementation preserves the first approved proposal, its Factory film compo
 
 ## Enquiry delivery
 
-- Confirm recipient, delivery service, sender setup and the final privacy notice before connecting form delivery. No EmailJS credentials/configuration were inherited. Recommended setup and SMTP alternative are in `ENQUIRY-DELIVERY.md`.
-- Current interaction validates and downloads a local enquiry draft in one step. It does not transmit requests, store personal details persistently or claim successful delivery.
+- The recipient is confirmed: **kaysoncycles@gmail.com**. The Vercel endpoint and Gmail SMTP transport are implemented. The owner must add **GMAIL_APP_PASSWORD** securely to Vercel Production and redeploy. See `ENQUIRY-DELIVERY.md`.
+- Verify an actual enquiry arrives and Reply-To works after credential setup. Missing configuration returns an honest error with an email fallback; no actual inbox delivery has been claimed. A short use-of-details notice is included; the owner should review it for the business’s policies.
 
 ## Exhibition
 
@@ -35,6 +35,6 @@ The implementation preserves the first approved proposal, its Factory film compo
 ## Release
 
 - Confirm company/contact/product copy and media rights.
-- Connect approved delivery, test received enquiries and add the approved privacy notice.
-- Add final canonical/social URLs and sitemap. Remove draft `noindex,nofollow` from page metadata and the Vercel `X-Robots-Tag` header only when public launch is approved.
-- Vercel SPA route fallback is configured and direct product/enquiry links are verified on the live draft. Connect the Vercel GitHub app to enable automatic deployments from `main` (see README).
+- Activate the email credentials, test received enquiries and review the privacy notice.
+- Production indexing is enabled in response to the user’s SEO request. Canonical/social URLs and sitemap use the current Vercel origin. Connect the final business domain, set SITE_URL and redeploy, then verify Search Console/Bing indexing and Google Business Profile consistency.
+- Public routes now have prerendered HTML and Vercel clean URLs, with a static 404 for unknown paths. Connect the Vercel GitHub app to enable automatic deployments from `main` (see README).

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  draftText,
+  enquiryText,
+  enquiryMailto,
   emptyDraft,
   enquiryRows,
   selectionFromSearch,
@@ -56,15 +57,16 @@ describe("business enquiry", () => {
       selectionFromSearch("?route=invalid&product=unknown", selection),
     ).toEqual(selection);
   });
-  it("exports the selected context and requirement and clearly marks drafts as unsent", () => {
+  it("exports the selected context and requirement for delivery to the correct team", () => {
     const draft = {
       ...valid,
       route: "catalogue" as const,
       product: "motorcycle-chains",
       source: "exhibition",
     };
-    const exported = draftText(draft);
-    expect(exported).toContain("LOCAL ENQUIRY DRAFT — NOT SENT");
+    const exported = enquiryText(draft);
+    expect(exported).toContain("WEBSITE ENQUIRY");
+    expect(enquiryMailto(draft)).toMatch(/^mailto:kaysoncycles@gmail.com\?/);
     expect(exported).toContain("Product interest: Chains");
     expect(exported).toContain("Context: February exhibition conversation");
     expect(exported).toContain(valid.message);

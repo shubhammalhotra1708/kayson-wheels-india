@@ -5,7 +5,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 
 export default tseslint.config(
-  { ignores: ["dist", "docs", "artifacts"] },
+  { ignores: ["dist", "docs", "artifacts", ".prerender"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -19,5 +19,14 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
     },
+  },
+  {
+    files: [
+      "api/**/*.ts",
+      "tests/**/*.ts",
+      "scripts/**/*.mjs",
+      "vite.config.ts",
+    ],
+    languageOptions: { globals: globals.node },
   },
 );

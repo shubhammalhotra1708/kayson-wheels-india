@@ -409,12 +409,6 @@ em {
 .hero-foot-center {
   color: #767981;
 }
-.scroll-link {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  text-transform: uppercase;
-}
 .scroll-link:hover {
   color: #fff;
 }
@@ -1132,7 +1126,7 @@ em {
   color: #af151c;
   margin-top: 22px;
 }
-.download-status {
+.submission-status {
   font-size: 11px;
   color: #38653a;
   margin-top: 18px;
@@ -1665,11 +1659,6 @@ em {
   .hero-foot-center {
     display: none;
   }
-  .scroll-link {
-    font-size: 8px;
-    letter-spacing: 0.07em;
-    gap: 6px;
-  }
   .proof-strip {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2123,4 +2112,85 @@ em {
   .product-card:hover img {
     transform: none;
   }
+}
+
+.buyer-questions {
+  border-top: 1px solid #d5d6d3;
+}
+.buyer-questions .button {
+  margin-top: 24px;
+}
+.location-copy h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 30px;
+}
+.location-copy address {
+  margin: 20px 0;
+  font-style: normal;
+  line-height: 1.8;
+  font-size: 15px;
+}
+.location-copy address span {
+  display: block;
+}
+.location-copy p {
+  font-size: 13px;
+  color: #696c72;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.location-copy > a:not(.button) {
+  display: block;
+  font-size: 14px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.location-copy .button {
+  margin-top: 20px;
+}
+.enquiry-contact {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #c9cbcc;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.enquiry-contact a {
+  display: block;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.enquiry-contact address {
+  font-style: normal;
+  margin-top: 16px;
+}
+.enquiry-contact address span {
+  display: block;
+}
+.form-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-actions button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+@media (max-width: 850px) and (min-width: 641px) {
+  .enquiry-contact {
+    grid-column: 1/-1;
+  }
+}
+
+.enquiry-fields {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.form-error .text-link {
+  margin-top: 12px;
+  font-size: 11px;
 }

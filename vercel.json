@@ -3,11 +3,53 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "cleanUrls": true,
   "headers": [
     {
-      "source": "/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
-  ]
+  ],
+  "redirects": [
+    {
+      "source": "/about-kayson-wheels.html",
+      "destination": "/company",
+      "permanent": true
+    },
+    {
+      "source": "/auto-chains.html",
+      "destination": "/range/motorcycle-chains",
+      "permanent": true
+    },
+    {
+      "source": "/motorcycle-sprockets.html",
+      "destination": "/range/motorcycle-sprockets",
+      "permanent": true
+    },
+    {
+      "source": "/quality-policy.html",
+      "destination": "/manufacturing",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us.html",
+      "destination": "/company#visit-kayson",
+      "permanent": true
+    },
+    {
+      "source": "/enquiry.html",
+      "destination": "/enquire",
+      "permanent": true
+    }
+  ],
+  "functions": {
+    "api/enquiry.ts": {
+      "maxDuration": 30
+    }
+  }
 }

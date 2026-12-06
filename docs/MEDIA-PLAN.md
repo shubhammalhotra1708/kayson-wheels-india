@@ -54,7 +54,7 @@ The hero already supports pause/play, a still fallback, reduced-motion/data-savi
 
 ## Remaining priorities
 
-1. Connect real enquiry delivery and verify a received dealer/OEM request. The current form still prepares a local text draft only.
+1. Connect real enquiry delivery and verify a received dealer/OEM request. The server endpoint and Gmail SMTP transport are implemented; the owner must add GMAIL_APP_PASSWORD to Vercel and redeploy. See ENQUIRY-DELIVERY.md.
 2. Add the real factory media, group photograph and certificate documents.
 3. Complete the catalogue, series-specific specifications and fitment information. The catalogue action currently prepares a request; it does not download a product catalogue.
 4. Confirm final contacts, company/founder wording, exhibition name/year/dates/venue/stand, and the final domain. Generate the exhibition QR once the domain and destination are fixed.

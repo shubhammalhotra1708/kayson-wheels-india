@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { company, media, navigation } from "./data";
@@ -7,17 +7,8 @@ import { Action } from "./components/Shared";
 import Home from "./pages/Home";
 import { Product, Range, NotFound } from "./pages/Range";
 import { Company, Manufacturing, WhyKtech } from "./pages/Company";
-
-const Enquire = lazy(() => import("./pages/Enquire"));
-
-const titles: Record<string, string> = {
-  "/": "From our floor. To the road. | K-TECH",
-  "/range": "Chains & sprocket kits | K-TECH",
-  "/manufacturing": "Quality, testing & certifications | Kayson Wheels India",
-  "/why-ktech": "Our strengths / Why K-TECH | Kayson Wheels India",
-  "/company": "About us & our team | Kayson Wheels India",
-  "/enquire": "Business enquiry | Kayson Wheels India",
-};
+import Enquire from "./pages/Enquire";
+import Seo from "./components/Seo";
 
 export default function App() {
   const location = useLocation();
@@ -30,11 +21,6 @@ export default function App() {
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    document.title =
-      titles[location.pathname] ??
-      (location.pathname.startsWith("/range/")
-        ? "Product range | K-TECH"
-        : "Page not found | K-TECH");
     if (previousPath.current !== location.pathname) {
       window.scrollTo({ top: 0, behavior: "instant" });
       main.current?.focus({ preventScroll: true });
@@ -49,7 +35,6 @@ export default function App() {
   }, [location.pathname, location.hash]);
 
   // URL selections override only the route/product context; business details survive navigation.
-  // The form tracks its review against the current navigation context.
   const selectedDraft =
     location.pathname === "/enquire"
       ? selectionFromSearch(location.search, draft)
@@ -57,6 +42,7 @@ export default function App() {
 
   return (
     <>
+      <Seo />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -138,42 +124,34 @@ export default function App() {
         )}
       </header>
       <main id="main" ref={main} tabIndex={-1}>
-        <Suspense
-          fallback={
-            <div className="section loading" role="status">
-              Loading enquiry…
-            </div>
-          }
-        >
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/range" element={<Range />} />
-            <Route path="/range/:productId" element={<Product />} />
-            <Route path="/manufacturing" element={<Manufacturing />} />
-            <Route path="/why-ktech" element={<WhyKtech />} />
-            <Route path="/company" element={<Company />} />
-            <Route
-              path="/enquire"
-              element={
-                <Enquire
-                  draft={selectedDraft}
-                  setDraft={(update) =>
-                    setDraft((previous) => {
-                      const contextual = selectionFromSearch(
-                        location.search,
-                        previous,
-                      );
-                      return typeof update === "function"
-                        ? update(contextual)
-                        : update;
-                    })
-                  }
-                />
-              }
-            />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/range" element={<Range />} />
+          <Route path="/range/:productId" element={<Product />} />
+          <Route path="/manufacturing" element={<Manufacturing />} />
+          <Route path="/why-ktech" element={<WhyKtech />} />
+          <Route path="/company" element={<Company />} />
+          <Route
+            path="/enquire"
+            element={
+              <Enquire
+                draft={selectedDraft}
+                setDraft={(update) =>
+                  setDraft((previous) => {
+                    const contextual = selectionFromSearch(
+                      location.search,
+                      previous,
+                    );
+                    return typeof update === "function"
+                      ? update(contextual)
+                      : update;
+                  })
+                }
+              />
+            }
+          />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
       <footer className="site-footer">
         <div className="footer-main">
@@ -190,7 +168,11 @@ export default function App() {
           </div>
           <div>
             <h2>LET’S TALK</h2>
-            <a href={`tel:${company.telephone}`}>{company.phone}</a>
+            {company.phones.map((phone) => (
+              <a key={phone.telephone} href={`tel:${phone.telephone}`}>
+                {phone.label}
+              </a>
+            ))}
             <a href={`mailto:${company.email}`}>{company.email}</a>
             <Link to="/enquire?route=dealer" className="footer-enquire">
               Business enquiries <ArrowUpRight size={14} />
@@ -203,6 +185,9 @@ export default function App() {
                 <span key={line}>{line}</span>
               ))}
             </address>
+            <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer">
+              Get directions <ArrowUpRight size={14} />
+            </a>
             <Link to="/company">
               Meet Kayson Wheels India <ArrowUpRight size={14} />
             </Link>
